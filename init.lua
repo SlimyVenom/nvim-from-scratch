@@ -11,39 +11,53 @@ require("config.lazy")
 local function setup_startup_layout()
     vim.cmd("Neotree show position=left")
 
-    -- Let Neo-tree finish creating its window.
-    vim.defer_fn(function()
+    local attempts = 0
+    local max_attempts = 100
+
+    local function finish_startup()
+        attempts = attempts + 1
+
         local neo_tree_win = nil
         local editor_win = nil
 
         for _, win in ipairs(vim.api.nvim_list_wins()) do
             local buf = vim.api.nvim_win_get_buf(win)
+            local filetype = vim.bo[buf].filetype
 
-            if vim.bo[buf].filetype == "neo-tree" then
+            if filetype == "neo-tree" then
                 neo_tree_win = win
-            else
+            elseif vim.api.nvim_win_get_width(win) > 0 then
                 editor_win = win
             end
         end
 
-        if not editor_win then
+        -- Wait until both windows are available.
+        if not neo_tree_win or not editor_win then
+            if attempts < max_attempts then
+                vim.defer_fn(finish_startup, 10)
+            end
+
             return
         end
 
+        -- Open Alpha in the editor window if necessary.
         vim.api.nvim_set_current_win(editor_win)
 
-        -- Reuse Alpha if it is already open.
         local editor_buf = vim.api.nvim_win_get_buf(editor_win)
 
         if vim.bo[editor_buf].filetype ~= "alpha" then
             vim.cmd("Alpha")
         end
 
-        -- Return focus to Neo-tree.
-        if neo_tree_win and vim.api.nvim_win_is_valid(neo_tree_win) then
-            vim.api.nvim_set_current_win(neo_tree_win)
-        end
-    end, 10)
+        -- Set focus after Alpha has finished opening.
+        vim.schedule(function()
+            if vim.api.nvim_win_is_valid(neo_tree_win) then
+                vim.api.nvim_set_current_win(neo_tree_win)
+            end
+        end)
+    end
+
+    vim.defer_fn(finish_startup, 10)
 end
 
 -- ============================================================

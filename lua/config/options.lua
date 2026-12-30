@@ -12,6 +12,7 @@ vim.wo.relativenumber = true
 vim.o.numberwidth = 4
 -- vim.wo.statuscolumn = "%s%=%{v:relnum?v:relnum:v:lnum}  "
 vim.o.cursorline = true -- highlight the current line
+vim.opt.signcolumn = "yes"
 
 -- ============================================================
 -- 2. SCROLLING AND LINE DISPLAY
@@ -115,3 +116,13 @@ vim.o.timeoutlen = 300 -- time to wait for a mapped sequence to complete (in mil
 -- ============================================================
 
 vim.opt.runtimepath:remove("/usr/share/vim/vimfiles") -- separate vim plugins from neovim in case vim still in use
+vim.diagnostic.config({ -- diagnostic
+    virtual_text = {
+        prefix = "●",
+        spacing = 2,
+    },
+    signs = true,
+    underline = true,
+    update_in_insert = false,
+    severity_sort = true,
+})

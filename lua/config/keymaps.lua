@@ -105,6 +105,11 @@ vim.keymap.set("n", "<leader>N", function()
 	vim.diagnostic.jump({ count = -1, float = true })
 end, { desc = "Go to previous diagnostic message" })
 
+-- Accept code action
+vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {
+    desc = "Code Action",
+})
+
 -- ============================================================
 -- 9. COMMENTING
 -- ============================================================

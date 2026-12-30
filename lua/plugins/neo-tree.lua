@@ -13,6 +13,12 @@ return {
     },
 
     config = function()
+        vim.api.nvim_create_autocmd("FileType", {
+            pattern = "neo-tree",
+            callback = function()
+                vim.opt_local.sidescrolloff = 0
+            end,
+        })
         require("neo-tree").setup({
             close_if_last_window = true,
             popup_border_style = "rounded",
@@ -52,9 +58,9 @@ return {
                         renamed = "󰁕",
 
                         untracked = "",
-                        ignored = "",
-                        unstaged = "󰄱",
-                        staged = "",
+                        ignored   = "◌",
+                        unstaged  = "●",
+                        staged    = "✓",
                         conflict = "",
                     },
                 },

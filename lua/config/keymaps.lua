@@ -112,3 +112,19 @@ end, { desc = "Go to previous diagnostic message" })
 -- Toggle comments (built-in gc/gcc operator)
 vim.keymap.set("n", "<C-/>", "gcc", { remap = true, silent = true })
 vim.keymap.set("v", "<C-/>", "gc", { remap = true, silent = true })
+
+-- ============================================================
+-- 10. BUFFER
+-- ============================================================
+
+-- Resize windows
+vim.keymap.set("n", "<C-Left>", "<cmd>vertical resize -2<CR>", opts)
+vim.keymap.set("n", "<C-Right>", "<cmd>vertical resize +2<CR>", opts)
+vim.keymap.set("n", "<C-Up>", "<cmd>resize +2<CR>", opts)
+vim.keymap.set("n", "<C-Down>", "<cmd>resize -2<CR>", opts)
+
+-- Window navigation
+vim.keymap.set("n", "<C-h>", "<C-w>h", opts)
+vim.keymap.set("n", "<C-l>", "<C-w>l", opts)
+vim.keymap.set("n", "<C-j>", "<C-w>j", opts)
+vim.keymap.set("n", "<C-k>", "<C-w>k", opts)
